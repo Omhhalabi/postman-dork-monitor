@@ -166,7 +166,12 @@ produces *silence* rather than an error — which is why the self-test exists.
     `.md` links yielded **0 pages** on a 19 KB index with 102 section indexes
     behind it, and 2 on a 21 KB one with 124. The tool crawls nested indexes,
     bounded by `--max-fern-indexes`, and logs every index and page it drops.
-14. **Workspace `dependencies` holds bare id strings,** not objects, and its
+14. **A team row carries `publicHandle`, not `publisherHandle`** — the latter is
+    null on `apinetwork.team` documents. Harvesting only `publisherHandle` meant
+    in-scope team profiles were logged as "not individually fetchable" and their
+    Fern docs sites were never checked: a run that fetched nothing and reported
+    a clean estate. Found by running the tool against a real scope.
+15. **Workspace `dependencies` holds bare id strings,** not objects, and its
     `extensibleCollections` ids are **not fetchable** by any known route
     (`/_api/collection/{id}` → 400, `/_api/extensible-collection/{id}` → 404).
     They are reported as unresolved, never queued.
@@ -177,11 +182,11 @@ produces *silence* rather than an error — which is why the self-test exists.
 python3 test_postman_dorks.py
 ```
 
-65 offline assertions, no network, no credentials. They cover the detector, the
+70 offline assertions, no network, no credentials. They cover the detector, the
 placeholder suppressor, the scope filter, the existence oracle, the ownership
 gate, the diff identity, Fern index parsing and the HTML-shell gate.
 
-Nine deliberate mutations were run against the suite and each was caught:
+Eleven deliberate mutations were run against the suite and each was caught:
 unscoping TIER2, disabling the scope filter, making `findings_hash`
 order-dependent, removing each of the three placeholder branches, dropping the
 nested-index collection, and removing the HTML-shell gate. Two mutations

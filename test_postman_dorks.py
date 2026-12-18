@@ -134,6 +134,24 @@ check("templated values in raw blobs stay suppressed",
       [r for r in iraws if "{{" in r])
 check("empty internal variable does not fire", all(r.strip() for r in iraws))
 
+print("\n-- team handle harvesting --")
+
+# A team row carries publicHandle and NOT publisherHandle. Harvesting only the
+# latter made a real sweep fetch nothing and report a clean estate while six
+# in-scope staff teams sat unchecked.
+check("publicHandle is harvested from a team row",
+      pd.handles_of({"entityType": "team", "publicHandle": "acme-dev-team-1",
+                     "publisherHandle": None}) == ["acme-dev-team-1"],
+      pd.handles_of({"entityType": "team", "publicHandle": "acme-dev-team-1"}))
+check("publisherHandle is still harvested from a collection row",
+      pd.handles_of({"entityType": "collection", "publisherHandle": "someteam"})
+      == ["someteam"])
+check("both are harvested when both are present",
+      pd.handles_of({"publisherHandle": "a", "publicHandle": "b"}) == ["a", "b"])
+check("a row with no handle yields none", pd.handles_of({"entityType": "request"}) == [])
+check("blank handles are ignored",
+      pd.handles_of({"publisherHandle": "  ", "publicHandle": ""}) == [])
+
 print("\n-- fern index parsing / HTML-shell gate --")
 
 LLMS = """# Example Docs

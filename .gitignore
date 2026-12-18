@@ -4,9 +4,13 @@ Dorks Outputs/
 *_output_*.txt
 output.json
 
-# Real scope lives on the runner, not in the public repo.
+# Real scope and run logs live on the runner, not in the public repo.
+# Anything with .local. in the name, and every log, whatever the extension:
+# a sweep log holds the team names and staff emails the search returned, and
+# `git add -A` would publish it.
 ownership.txt
-*.local.txt
+*.local.*
+*.log
 
 .env
 __pycache__/

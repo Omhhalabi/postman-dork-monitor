@@ -311,6 +311,24 @@ def findings_hash(findings):
 
 # -- Dork file -----------------------------------------------------------------
 
+def handles_of(doc):
+    """
+    Team/publisher handles on a search document.
+
+    A team row (apinetwork.team) carries `publicHandle` and NOT
+    `publisherHandle` -- which is null on those rows. Harvesting only
+    publisherHandle meant six in-scope staff teams were logged as
+    "not individually fetchable" and their Fern docs sites were never checked:
+    a run that fetched nothing and reported a clean estate.
+    """
+    out = []
+    for k in ("publisherHandle", "publicHandle"):
+        v = doc.get(k)
+        if isinstance(v, str) and v.strip():
+            out.append(v.strip())
+    return out
+
+
 def load_dorkfile(path):
     """Plain lines with [section] headers. Returns {section: [lines]}."""
     p = Path(path)
@@ -929,8 +947,9 @@ def sweep(args):
             bucket.setdefault(oid, d)
             if ok:
                 s_count += 1
-                if d.get("publisherHandle") and d["publisherHandle"] not in teams:
-                    teams.append(d["publisherHandle"])
+                for h in handles_of(d):
+                    if h not in teams:
+                        teams.append(h)
                 # A request/mock/monitor row is a pointer, not a fetchable object.
                 # Pivot to its workspace so the fan-out reaches the collections
                 # and environments that actually hold the credentials.
@@ -1045,7 +1064,9 @@ def fetch_and_scan(doc, scope, ownership):
             if gst == 200:
                 obj = {"workspace": obj, "globals": gobj}
     else:
-        log(f"    [skip] {et} {oid} -- not individually fetchable")
+        hs = handles_of(doc)
+        log(f"    [skip] {et} {oid} -- not individually fetchable"
+            + (f"; handle(s) {hs} queued for the Fern sweep" if hs else ""))
         return None, extra
 
     state = existence(st, obj)
