@@ -1,0 +1,56 @@
+{
+  "_comment": "Detector positive control. Every secret here is FAKE and public-domain example data. Planted positives AND planted negatives: a detector that fires on the negatives is as broken as one that misses the positives.",
+  "info": { "name": "Example Core APIs V2", "_postman_id": "0000-fixture" },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      { "key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dBjftJeZ4CVPmB92K27uhbUJU1p1r_wW1gFWFOEjXk", "type": "string" }
+    ]
+  },
+  "variable": [
+    { "key": "base_url", "value": "https://api.example.com", "type": "string" },
+    { "key": "client_secret", "value": "a7f3c9e2b48d16a05c7e93f1b2d84c6079ae35f1", "type": "string" },
+    { "key": "api_key", "value": "{{api_key}}", "type": "string" },
+    { "key": "token", "value": "", "type": "string" },
+    { "key": "request_id", "value": "3f2504e0-4f89-11d3-9a0c-0305e82c3301", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "url": { "raw": "https://api.example.com/api/v2/core/login" },
+        "header": [
+          { "key": "X-Api-Key", "value": "AKIAIOSFODNN7EXAMPLE" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "grant_type", "value": "password" },
+            { "key": "client_id", "value": "7" },
+            { "key": "client_secret", "value": "a7f3c9e2b48d16a05c7e93f1b2d84c6079ae35f1" },
+            { "key": "username", "value": "dev@example.com" },
+            { "key": "password", "value": "Passw0rd@2026" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Placeholder only",
+      "request": {
+        "method": "POST",
+        "url": { "raw": "https://api.example.com/api/v2/core/refresh" },
+        "header": [ { "key": "Authorization", "value": "Bearer {{access_token}}" } ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "password", "value": "your_password_here" },
+            { "key": "client_secret", "value": "<client_secret>" },
+            { "key": "token", "value": "xxxxxxxxxxxx" }
+          ]
+        }
+      }
+    }
+  ]
+}

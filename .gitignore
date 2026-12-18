@@ -1,0 +1,13 @@
+# Scan output holds real hits against a real estate. Never commit it.
+Dorks Outputs/
+*_output_*.json
+*_output_*.txt
+output.json
+
+# Real scope lives on the runner, not in the public repo.
+ownership.txt
+*.local.txt
+
+.env
+__pycache__/
+*.pyc

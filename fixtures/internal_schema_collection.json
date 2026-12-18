@@ -1,0 +1,37 @@
+{
+  "_comment": "Postman's INTERNAL collection schema as /_api/collection/{uid}?populate=true actually returns it -- data.requests[], headers as a RAW STRING, rawModeData as the whole body in one string. All secrets here are fake.",
+  "model_id": "0000-fixture",
+  "data": {
+    "id": "0000-fixture",
+    "name": "Example Core APIs V2",
+    "variables": [
+      { "key": "base_url", "value": "https://api.example.com" },
+      { "key": "customer_password", "value": "" }
+    ],
+    "auth": null,
+    "requests": [
+      {
+        "id": "req-1",
+        "name": "Login",
+        "method": "POST",
+        "url": "https://api.example.com/api/v2/core/login",
+        "dataMode": "raw",
+        "headers": "Content-Type: application/json\nAuthorization: Bearer 8f14e45fceea167a5a36dedd4bea2543b7cf01ab",
+        "headerData": [
+          { "key": "Content-Type", "value": "application/json", "type": "text" }
+        ],
+        "rawModeData": "{\n  \"grant_type\": \"password\",\n  \"client_id\": \"7\",\n  \"client_secret\": \"a7f3c9e2b48d16a05c7e93f1b2d84c6079ae35f1\",\n  \"password\": \"Passw0rd@2026\"\n}",
+        "preRequestScript": "pm.environment.set('token', 'placeholder');",
+        "tests": ""
+      },
+      {
+        "id": "req-2",
+        "name": "Templated",
+        "method": "GET",
+        "url": "https://api.example.com/api/v2/core/me",
+        "headers": "Authorization: Bearer {{access_token}}\nX-Api-Key: {{api_key}}",
+        "rawModeData": "{\n  \"client_secret\": \"{{client_secret}}\",\n  \"password\": \"your_password_here\"\n}"
+      }
+    ]
+  }
+}

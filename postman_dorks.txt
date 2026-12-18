@@ -1,0 +1,40 @@
+# Postman dork list — queries for the public Postman API Network.
+#
+# ONLY put assets you are authorised to monitor in here.
+# Replace example.com / exampleapp.com / targetbrand with your own scope.
+#
+# Sections switch context. '#' = comment, blank lines ignored.
+#
+#   [queries]  queryText terms sent to /search-all.
+#   [scope]    literal substrings. A FETCHED document must contain at least one
+#              of these (case-insensitive) or it is dropped as a token match.
+#   [teams]    Postman team handles swept directly, including their Fern docs site.
+#
+# READ THIS BEFORE EDITING [queries]:
+# Postman's queryText tokenises and ignores quotes and dots. "cc.example.com"
+# matches on cc / example / com and returns Vonage, Meta and Salesforce.
+# A brand term is NOT a selective query -- it only produces candidates.
+# [scope] is what makes a candidate a hit. Keep [scope] tight and literal.
+
+[queries]
+targetbrand
+exampleapp
+example.com
+exampleapp.com
+api.example.com
+portal.example.com
+
+# Route shapes catch collections that renamed the brand away but kept your paths.
+public/api/appSignin
+modules/api/users/login
+api/v2/core/login
+
+[scope]
+example.com
+exampleapp.com
+targetbrand
+
+[teams]
+# One Postman team handle per line. Each is swept directly and its Fern docs
+# site (<handle>.docs.buildwithfern.com) is pulled and scanned.
+# Handles also accumulate automatically from publisherHandle on any scope hit.
